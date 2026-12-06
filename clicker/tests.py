@@ -10,7 +10,7 @@ def test_home(client):
     assert "Простой кликер" in page.content.decode()
 
 def test_register(client):
-    page = client.post("/register/", {"username": "player", "password1": "qwerty123", "password2": "qwerty123"})
+    page = client.post("/register/", {"username": "player", "password1": "Qwerty123!", "password2": "Qwerty123!"})
     assert page.url == "/clicker/"
     user = User.objects.get(username="player")
     assert ClickScore.objects.get(user=user).score == 0
