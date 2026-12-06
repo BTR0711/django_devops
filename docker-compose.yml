@@ -1,0 +1,8 @@
+services:
+  web:
+    build: .
+    image: timurmshp/django-clicker:latest
+    container_name: django-clicker
+    ports:
+      - "8000:8000"
+    restart: always
